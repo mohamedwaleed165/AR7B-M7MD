@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #111;
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer; /* يشير للمستخدم أنه ممكن الضغط */
+        }
+
+        #welcome {
+            font-size: 60px;
+            font-weight: bold;
+            animation: fadeMove 2s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeMove {
+            0% { opacity: 0; transform: translateY(-50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        #name {
+            margin-top: 40px;
+            font-size: 45px;
+            font-weight: bold;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px white; }
+            100% { text-shadow: 0 0 25px white; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="welcomeSound" src="0f8c4573-cc23-4813-bee3-4577f6cd394a.mp3"></audio>
+
+    <div id="welcome">ارحب يا أبو وليد</div>
+    <div id="name">M7MD</div>
+
+    <script>
+        const audio = document.getElementById("welcomeSound");
+
+        // عند أي ضغط في الصفحة، يشغل الصوت مرة واحدة
+        window.addEventListener("click", function playAudioOnce() {
+            audio.play().catch(err => console.log("مشكلة في تشغيل الصوت:", err));
+            window.removeEventListener("click", playAudioOnce); // يشتغل مرة واحدة فقط
+        });
+    </script>
+
+</body>
+</html>
